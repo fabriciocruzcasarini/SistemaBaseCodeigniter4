@@ -1,69 +1,171 @@
-# CodeIgniter 4 Application Starter
+# SGE Base — Sistema de Gestão Empresarial (Base Modular)
 
-## What is CodeIgniter?
+Projeto base multi-empresa (**Multi-Tenant**) construído com **CodeIgniter 4**, **CodeIgniter Shield** e **AdminLTE 4**, projetado para servir como fundação limpa e escalável para novos sistemas de gestão.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Stack Tecnológica
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+- **Backend:** PHP 8.1+ e [CodeIgniter 4](https://codeigniter.com/)
+- **Autenticação e Autorização:** [CodeIgniter Shield](https://shield.codeigniter.com/) + [CodeIgniter Settings](https://github.com/codeigniter4/settings)
+- **Banco de Dados:** MySQL / MariaDB (InnoDB, `utf8mb4_unicode_ci`)
+- **Frontend Administrativo:** [AdminLTE 4](https://adminlte.io/) + Bootstrap 5 (puro, sem jQuery) + Bootstrap Icons
+- **Arquitetura:** Modular nativa do CI4 (`app/Modules/`) com isolamento multi-empresa
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+---
 
-## Installation & updates
+## Funcionalidades e Módulos Incluídos
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### Núcleo (`App\`)
+- **Isolamento Multi-Empresa (`TenantService`):** Proteção contra IDOR garantindo que usuários comuns acessem e manipulem apenas dados da sua própria empresa (`empresa_id`), enquanto usuários do grupo `superadmin` possuem visão global.
+- **Auditoria Automática (`AuditableTrait`):** Preenchimento automático de `created_by`, `updated_by` e `deleted_by` em conjunto com `SoftDeletes` (`deleted_at`).
+- **Extensão do Shield:** `App\Entities\User` e `App\Models\UserModel` estendidos com suporte a `empresa_id` e campos de auditoria.
+- **Layouts Prontos:** `layouts/admin` (AdminLTE 4 com sidebar dinâmica baseada em permissões) e `layouts/public` (Landing Page institucional com cache).
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### Módulo `Modules\AccessControl`
+- **Usuários (`/admin/users`):** CRUD completo com vínculo de empresa (`empresa_id`), status ativo/banido, atribuição de grupos e permissões diretas.
+- **Grupos (`/admin/groups`):** Gestão de grupos e matriz visual de permissões persistida em banco via `codeigniter4/settings`.
+- **Permissões (`/admin/permissions`):** Cadastro e manutenção de permissões no padrão `recurso.acao`, com limpeza automática na matriz e em atribuições diretas ao excluir.
 
-## Setup
+### Módulo `Modules\Empresa`
+- **Empresas (`/admin/empresas`):** Cadastro completo (dados fiscais, identidade visual com upload de logos/favicon, dados institucionais, redes sociais e flag de empresa principal da Landing Page) com cache e invalidação automática.
+- **Endereços e Filiais (`/admin/enderecos-empresa`):** Gestão de sede, filiais, fábricas, escritórios e centros de distribuição por empresa, com busca automática de CEP via **ViaCEP** e controle de unidade principal (`is_principal`).
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+---
 
-## Important Change with index.php
+## Estrutura de Diretórios
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+```text
+app/
+├── Config/
+│   ├── Autoload.php          # Registro PSR-4 dos módulos (Modules\*)
+│   ├── Auth.php              # Configuração do Shield (UserModel customizado)
+│   ├── AuthGroups.php        # Grupos e permissões padrão (fallback do Settings)
+│   └── Routes.php            # Rotas públicas, autenticação Shield e Dashboard
+├── Entities/User.php         # Entidade User estendida (empresa_id + auditoria)
+├── Models/UserModel.php      # Model User estendido
+├── Services/Company/
+│   └── TenantService.php     # Resolução segura de contexto multi-empresa
+├── Traits/
+│   └── AuditableTrait.php    # Auditoria automática de escrita e exclusão
+├── Views/
+│   ├── layouts/              # Layouts admin (AdminLTE 4) e public (Landing)
+│   └── landing/              # Views da Landing Page pública
+└── Modules/
+    ├── AccessControl/        # Usuários, Grupos e Permissões
+    │   ├── Config/Routes.php
+    │   ├── Controllers/
+    │   ├── Services/
+    │   └── Views/
+    └── Empresa/              # Empresas e Endereços/Filiais
+        ├── Config/Routes.php
+        ├── Controllers/Admin/
+        ├── Database/Migrations/
+        ├── Entities/
+        ├── Models/
+        ├── Services/
+        └── Views/
+```
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+---
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Requisitos
 
-## Repository Management
+- PHP >= 8.1 com extensões: `intl`, `mbstring`, `json`, `mysqlnd`, `curl`, `fileinfo`
+- Composer 2+
+- MySQL 8+ ou MariaDB 10.6+
+- Servidor Web Apache (com `mod_rewrite`) ou Nginx apontando para `public/`
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+---
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## Instalação e Configuração
 
-## Server Requirements
+### 1. Clonar o repositório
+```bash
+git clone <URL_DO_REPOSITORIO> sge_base
+cd sge_base
+```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+### 2. Instalar dependências
+```bash
+composer install
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+### 3. Configurar o ambiente (`.env`)
+Copie o arquivo de exemplo e ajuste as credenciais do banco de dados e a URL base:
+```bash
+cp env .env
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+Edite o `.env`:
+```ini
+CI_ENVIRONMENT = development
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+app.baseURL = 'http://localhost/sge_base/public/'
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+database.default.hostname = localhost
+database.default.database = sge_base
+database.default.username = seu_usuario
+database.default.password = sua_senha
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
+
+### 4. Permissões de escrita
+Garanta permissão de escrita nas pastas de cache, logs, sessões e uploads:
+```bash
+chmod -R 775 writable public/uploads
+```
+
+### 5. Executar as migrations
+Execute todas as migrations (Core, Shield, Settings e Módulos):
+```bash
+php spark migrate --all
+```
+
+Para conferir o status das migrations por namespace:
+```bash
+php spark migrate:status
+```
+
+### 6. Criar o primeiro usuário Super Admin
+```bash
+php spark shield:user create
+php spark shield:user addgroup -n <username> -g superadmin
+```
+
+---
+
+## Como Criar Novos Módulos
+
+Para expandir o sistema mantendo o padrão arquitetural:
+
+1. Crie a pasta do módulo em `app/Modules/NomeModulo/` com a estrutura:
+   `Config/`, `Controllers/`, `Database/Migrations/`, `Entities/`, `Models/`, `Services/`, `Views/`.
+2. Registre o namespace PSR-4 em `app/Config/Autoload.php`:
+   ```php
+   'Modules\NomeModulo' => APPPATH . 'Modules/NomeModulo',
+   ```
+3. Declare as rotas do módulo em `app/Modules/NomeModulo/Config/Routes.php` dentro do grupo `admin` com filtro `session` e filtros granulares `permission:*`.
+4. Utilize `App\Services\Company\TenantService` nos Services para isolamento multi-empresa e `App\Traits\AuditableTrait` nos Models para auditoria.
+5. Valide o registro e as rotas com:
+   ```bash
+   php spark namespaces
+   php spark routes
+   ```
+
+---
+
+## Padrões de Segurança Adotados
+
+- `AutoRoute` desabilitado (`$routes->setAutoRoute(false)`).
+- Proteção CSRF ativa em todos os formulários (`csrf_field()`).
+- Escape obrigatório de saída nas views (`esc()`).
+- Validação de tenant no backend (`TenantService`) ignorando qualquer `empresa_id` manipulado via POST por usuários não-`superadmin`.
+- Rotas administrativas protegidas por `session` e permissões granulares do Shield (`permission:recurso.acao`).
+
+---
+
+## Licença
+
+Projeto interno / base privada. Adapte conforme a necessidade da sua organização.
