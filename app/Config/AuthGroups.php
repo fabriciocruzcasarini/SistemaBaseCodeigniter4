@@ -100,6 +100,31 @@ class AuthGroups extends ShieldAuthGroups
         'contatos.create' => 'Cadastrar contatos de clientes',
         'contatos.edit'   => 'Editar contatos de clientes',
         'contatos.delete' => 'Excluir contatos de clientes',
+
+
+	'maquinas.list'      => 'Listar máquinas',
+'maquinas.view'      => 'Visualizar ficha da máquina',
+'maquinas.create'    => 'Cadastrar máquinas',
+'maquinas.edit'      => 'Editar máquinas',
+'maquinas.delete'    => 'Excluir máquinas',
+
+'chamados.list'      => 'Listar chamados de manutenção',
+'chamados.view'      => 'Visualizar detalhes do chamado (OS)',
+'chamados.create'    => 'Abrir chamados de manutenção',
+'chamados.edit'      => 'Editar dados de chamados',
+'chamados.execute'   => 'Executar chamados, alterar status e movimentar peças na OS',
+
+'pecas.list'         => 'Listar catálogo de peças',
+'pecas.view'         => 'Visualizar ficha da peça e saldos por unidade',
+'pecas.create'       => 'Cadastrar peças no catálogo',
+'pecas.edit'         => 'Editar peças do catálogo',
+'pecas.delete'       => 'Excluir peças do catálogo',
+
+'estoque.list'       => 'Visualizar posição de estoque e Kardex',
+'estoque.entrada'    => 'Registrar entradas de peças por unidade',
+'estoque.saida'      => 'Registrar saídas manuais de peças',
+'estoque.ajuste'     => 'Registrar ajustes de inventário e estoque mínimo',
+'estoque.transferir' => 'Transferir peças entre unidades',
     ];
 
     /**

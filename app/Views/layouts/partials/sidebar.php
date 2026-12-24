@@ -25,6 +25,17 @@ $canCompanies = function_exists('auth') && auth()->user()?->can('companies.list'
 $canBranches  = function_exists('auth') && auth()->user()?->can('branches.list');
 $isEmpresaNav = str_starts_with($currentUri, 'admin/empresas')
     || str_starts_with($currentUri, 'admin/enderecos-empresa');
+
+$manutencaoChamadosUrl = route_to('admin.manutencao.chamados.index');
+$manutencaoMaquinasUrl = route_to('admin.manutencao.maquinas.index');$manutencaoPecasUrl    = route_to('admin.manutencao.pecas.index');
+$manutencaoSaldosUrl   = route_to('admin.manutencao.estoque.saldos');$manutencaoKardexUrl   = route_to('admin.manutencao.estoque.movimentacoes');
+
+$podeVerChamados =$manutencaoChamadosUrl !== false && function_exists('auth') && auth()->user()?->can('chamados.list');
+$podeVerMaquinas =$manutencaoMaquinasUrl !== false && function_exists('auth') && auth()->user()?->can('maquinas.list');
+$podeVerPecas    =$manutencaoPecasUrl !== false && function_exists('auth') && auth()->user()?->can('pecas.list');
+$podeVerEstoque  =$manutencaoSaldosUrl !== false && function_exists('auth') && auth()->user()?->can('estoque.list');
+
+$manutencaoAtivo = str_starts_with($currentUri, 'admin/manutencao');
 ?>
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
     <div class="sidebar-brand">
@@ -129,6 +140,69 @@ $isEmpresaNav = str_starts_with($currentUri, 'admin/empresas')
                     </a>
                 </li>
                 <?php endif; ?>
+
+                <!-- Menu de Manutenção -->
+                 <?php if ($podeVerChamados || $podeVerMaquinas || $podeVerPecas || $podeVerEstoque): ?>
+<li class="nav-item <?= $manutencaoAtivo ? 'menu-open' : '' ?>">
+    <a href="#" class="nav-link <?= $manutencaoAtivo ? 'active' : '' ?>">
+        <i class="nav-icon bi bi-wrench-adjustable-circle"></i>
+        <p>
+            Manutenção
+            <i class="nav-arrow bi bi-chevron-right"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <?php if ($podeVerChamados): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($manutencaoChamadosUrl) ?>"
+                class="nav-link <?= str_starts_with($currentUri, 'admin/manutencao/chamados') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-clipboard2-pulse"></i>
+                <p>Chamados (OS)</p>
+            </a>
+        </li>
+        <?php endif; ?>
+
+        <?php if ($podeVerMaquinas): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($manutencaoMaquinasUrl) ?>"
+                class="nav-link <?= str_starts_with($currentUri, 'admin/manutencao/maquinas') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-gear-wide-connected"></i>
+                <p>Máquinas</p>
+            </a>
+        </li>
+        <?php endif; ?>
+
+        <?php if ($podeVerPecas): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($manutencaoPecasUrl) ?>"
+                class="nav-link <?= str_starts_with($currentUri, 'admin/manutencao/pecas') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-box-seam"></i>
+                <p>Catálogo de Peças</p>
+            </a>
+        </li>
+        <?php endif; ?>
+
+        <?php if ($podeVerEstoque): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($manutencaoSaldosUrl) ?>"
+                class="nav-link <?= $currentUri === 'admin/manutencao/estoque' ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-boxes"></i>
+                <p>Estoque por Unidade</p>
+            </a>
+        </li>
+        <?php if ($manutencaoKardexUrl !== false): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($manutencaoKardexUrl) ?>"
+                class="nav-link <?= str_starts_with($currentUri, 'admin/manutencao/estoque/movimentacoes') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-arrow-left-right"></i>
+                <p>Movimentações (Kardex)</p>
+            </a>
+        </li>
+        <?php endif; ?>
+        <?php endif; ?>
+    </ul>
+</li>
+<?php endif; ?>
             </ul>
         </nav>
     </div>
