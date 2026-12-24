@@ -1,0 +1,16 @@
+{
+  "name": "sge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SGE - Sistema de Gestão Empresarial",
+  "scripts": {
+    "publish:adminlte": "node -e \"const fs=require('fs'); const cp=(s,d)=>fs.cpSync(s,d,{recursive:true,force:true}); cp('node_modules/admin-lte/dist','public/assets/vendor/adminlte'); cp('node_modules/bootstrap/dist','public/assets/vendor/bootstrap'); cp('node_modules/bootstrap-icons/font','public/assets/vendor/bootstrap-icons'); cp('node_modules/overlayscrollbars/browser','public/assets/vendor/overlayscrollbars/js'); cp('node_modules/overlayscrollbars/styles','public/assets/vendor/overlayscrollbars/css');\"",
+    "postinstall": "npm run publish:adminlte"
+  },
+  "dependencies": {
+    "admin-lte": "^4.10.5",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "overlayscrollbars": "^2.17.1"
+  }
+}
