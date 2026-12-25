@@ -152,6 +152,18 @@ $manutencaoAtivo = str_starts_with($currentUri, 'admin/manutencao');
         </p>
     </a>
     <ul class="nav nav-treeview">
+
+	<?php $manutencaoPainelUrl = route_to('admin.manutencao.painel'); ?>
+<?php if ($manutencaoPainelUrl !== false && function_exists('auth') && auth()->user()?->can('chamados.list')): ?>
+<li class="nav-item">
+    <a href="<?= site_url($manutencaoPainelUrl) ?>"
+        class="nav-link <?= str_starts_with($currentUri, 'admin/manutencao/painel') ? 'active' : '' ?>">
+        <i class="nav-icon bi bi-speedometer2"></i>
+        <p>Painel / Indicadores</p>
+    </a>
+</li>
+<?php endif; ?>
+
         <?php if ($podeVerChamados): ?>
         <li class="nav-item">
             <a href="<?= site_url($manutencaoChamadosUrl) ?>"

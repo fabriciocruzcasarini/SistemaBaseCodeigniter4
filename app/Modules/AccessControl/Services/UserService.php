@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\AccessControl\Services;
 
-use Modules\AccessControl\Entities\User;
+#use Modules\AccessControl\Entities\User;
+use App\Entities\User;
 use App\Services\Company\TenantService;
 use CodeIgniter\Database\BaseConnection;
 use CodeIgniter\Pager\Pager;

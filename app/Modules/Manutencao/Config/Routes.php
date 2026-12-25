@@ -7,12 +7,32 @@ use Modules\Manutencao\Controllers\ChamadoController;
 use Modules\Manutencao\Controllers\EstoqueController;
 use Modules\Manutencao\Controllers\MaquinaController;
 use Modules\Manutencao\Controllers\PecaController;
+use Modules\Manutencao\Controllers\RelatorioController;
 
 /**
  * @var RouteCollection $routes
  */
 $routes->group('admin', ['filter' => 'session'], static function (RouteCollection $routes): void {
     $routes->group('manutencao', static function (RouteCollection $routes): void {
+
+	// Painel de Indicadores (KPIs)
+        $routes->get('painel', [RelatorioController::class, 'painel'], [
+            'filter' => 'permission:chamados.list',
+            'as'     => 'admin.manutencao.painel',
+        ]);
+
+        // Impressão da Ordem de Serviço (dentro ou ao lado do grupo chamados)
+        $routes->get('chamados/(:num)/imprimir', [RelatorioController::class, 'imprimirChamado'], [
+            'filter' => 'permission:chamados.view',
+            'as'     => 'admin.manutencao.chamados.imprimir',
+        ]);
+
+        // Relatório Imprimível de Estoque / Estoque Mínimo por Unidade
+        $routes->get('estoque/relatorio', [RelatorioController::class, 'imprimirEstoque'], [
+            'filter' => 'permission:estoque.list',
+            'as'     => 'admin.manutencao.estoque.relatorio',
+        ]);
+
         // Máquinas / Ativos Industriais
         $routes->group('maquinas', static function (RouteCollection $routes): void {
             $routes->get('', [MaquinaController::class, 'index'], [

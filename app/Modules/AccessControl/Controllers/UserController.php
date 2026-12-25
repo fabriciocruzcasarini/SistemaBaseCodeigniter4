@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\AccessControl\Controllers\Admin;
+namespace Modules\AccessControl\Controllers;
 
 use App\Controllers\BaseController;
 use Modules\AccessControl\Services\GroupService;
