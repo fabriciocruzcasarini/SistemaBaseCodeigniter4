@@ -14,12 +14,13 @@ $routes->setAutoRoute(false);
 // Rotas de autenticação do CodeIgniter Shield
 service('auth')->routes($routes);
 
-// Landing Page Pública
+// Landing Page Pública do Sistema
 $routes->get('/', [LandingController::class, 'index'], ['as' => 'landing.home']);
-$routes->post('orcamento', [LandingController::class, 'contact'], ['as' => 'landing.contact']);
+$routes->post('contato', [LandingController::class, 'contact'], ['as' => 'landing.contact']);
 $routes->post('entrar', [LandingController::class, 'login'], ['as' => 'landing.login']);
 
+// Painel Administrativo
 $routes->group('admin', ['filter' => 'session'], static function (RouteCollection $routes): void {
-    $routes->get('/', [DashboardController::class, 'index'], ['as' => 'admin.home']);
+    $routes->get('', [DashboardController::class, 'index'], ['as' => 'admin.home']);
     $routes->get('dashboard', [DashboardController::class, 'index'], ['as' => 'admin.dashboard']);
 });

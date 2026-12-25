@@ -1,0 +1,118 @@
+:root {
+    --via-dark: #111827;
+    --via-slate: #1f2937;
+    --via-amber: #f59e0b;
+    --via-amber-hover: #d97706;
+    --via-light: #f8fafc;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #1f2937;
+    background-color: #ffffff;
+}
+
+.navbar-logo {
+    max-height: 40px;
+    max-width: 180px;
+    width: auto;
+    object-fit: contain;
+}
+
+.btn-via {
+    background-color: var(--via-amber);
+    border-color: var(--via-amber);
+    color: var(--via-dark);
+    font-weight: 600;
+}
+
+.btn-via:hover,
+.btn-via:focus {
+    background-color: var(--via-amber-hover);
+    border-color: var(--via-amber-hover);
+    color: var(--via-dark);
+}
+
+.hero-via {
+    background: linear-gradient(135deg, var(--via-dark) 0%, var(--via-slate) 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-via::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+            var(--via-amber) 0,
+            var(--via-amber) 48px,
+            transparent 48px,
+            transparent 80px);
+}
+
+.service-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background-color: rgba(245, 158, 11, 0.14);
+    color: var(--via-amber-hover);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.service-card,
+.unit-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.service-card:hover,
+.unit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(17, 24, 39, 0.08);
+}
+
+.section-muted {
+    background-color: var(--via-light);
+}
+
+.social-link {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-link:hover {
+    background-color: var(--via-amber);
+    border-color: var(--via-amber);
+    color: var(--via-dark);
+}
+
+.login-dropdown-menu {
+    min-width: 300px;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+    .login-dropdown-menu {
+        min-width: 100%;
+    }
+}

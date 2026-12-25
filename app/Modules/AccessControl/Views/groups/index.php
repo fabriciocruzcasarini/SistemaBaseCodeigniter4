@@ -12,7 +12,7 @@
     <div class="card-header d-flex justify-content-between align-items-center">
         <h3 class="card-title mb-0">Grupos e Matriz de Permissões</h3>
         <?php if (auth()->user()?->can('groups.create')): ?>
-        <a href="<?= base_url('admin.groups.new') ?>" class="btn btn-primary btn-sm">
+        <a href="<?= site_url(route_to('admin.groups.new')) ?>" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg me-1"></i> Novo Grupo
         </a>
         <?php endif; ?>

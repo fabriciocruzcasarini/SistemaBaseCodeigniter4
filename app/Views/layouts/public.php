@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?= csrf_meta() ?>
-    <title><?= esc($title ?? 'Sinalização Viária') ?></title>
+    <title><?= esc($title ?? 'SGE Modular — Gestão Empresarial Multi-Empresa') ?></title>
     <meta name="description"
-        content="<?= esc($metaDescription ?? 'Empresa especializada em sinalização viária vertical (placas) e horizontal (pintura viária) conforme normas ABNT e CONTRAN.', 'attr') ?>">
+        content="<?= esc($metaDescription ?? 'Plataforma multi-empresa modular para gestão de filiais, clientes, contratos, manutenção industrial e estoque por unidade.', 'attr') ?>">
 
     <?php if (! empty($faviconUrl)): ?>
     <link rel="icon" href="<?= esc($faviconUrl, 'attr') ?>">
