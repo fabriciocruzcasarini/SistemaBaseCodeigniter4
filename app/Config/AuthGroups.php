@@ -125,6 +125,19 @@ class AuthGroups extends ShieldAuthGroups
 'estoque.saida'      => 'Registrar saídas manuais de peças',
 'estoque.ajuste'     => 'Registrar ajustes de inventário e estoque mínimo',
 'estoque.transferir' => 'Transferir peças entre unidades',
+
+'produtos.list'   => 'Listar produtos e serviços comerciais',
+'produtos.view'   => 'Visualizar detalhes de produtos e serviços',
+'produtos.create' => 'Cadastrar produtos e serviços',
+'produtos.edit'   => 'Editar produtos e serviços',
+'produtos.delete' => 'Excluir produtos e serviços',
+
+'orcamentos.list'   => 'Listar orçamentos comerciais',
+'orcamentos.view'   => 'Visualizar e imprimir orçamentos comerciais',
+'orcamentos.create' => 'Criar e duplicar orçamentos comerciais',
+'orcamentos.edit'   => 'Editar orçamentos comerciais',
+'orcamentos.delete' => 'Excluir orçamentos comerciais',
+'orcamentos.status' => 'Alterar status de orçamentos (aprovar, rejeitar, cancelar)',
     ];
 
     /**

@@ -36,6 +36,17 @@ $podeVerPecas    =$manutencaoPecasUrl !== false && function_exists('auth') && au
 $podeVerEstoque  =$manutencaoSaldosUrl !== false && function_exists('auth') && auth()->user()?->can('estoque.list');
 
 $manutencaoAtivo = str_starts_with($currentUri, 'admin/manutencao');
+
+$comercialClientesUrl   = route_to('admin.clientes.index');
+$comercialProdutosUrl   = route_to('admin.produtos.index');
+$comercialOrcamentosUrl = route_to('admin.orcamentos.index');
+
+$podeVerClientes   = $comercialClientesUrl !== false && function_exists('auth') && auth()->user()?->can('clientes.list');
+$podeVerProdutos   = $comercialProdutosUrl !== false && function_exists('auth') && auth()->user()?->can('produtos.list');
+$podeVerOrcamentos = $comercialOrcamentosUrl !== false && function_exists('auth') && auth()->user()?->can('orcamentos.list');
+
+$comercialAtivo = str_starts_with($currentUri, 'admin/clientes')
+    || str_starts_with($currentUri, 'admin/comercial');
 ?>
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
     <div class="sidebar-brand">
@@ -130,16 +141,48 @@ $manutencaoAtivo = str_starts_with($currentUri, 'admin/manutencao');
                 </li>
                 <?php endif; ?>
 
-                <?php $clientesIndexUrl = route_to('admin.clientes.index'); ?>
-                <?php if ($clientesIndexUrl !== false && function_exists('auth') && auth()->user()?->can('clientes.list')): ?>
-                <li class="nav-item">
-                    <a href="<?= site_url($clientesIndexUrl) ?>"
-                        class="nav-link <?= str_starts_with($currentUri, 'admin/clientes') ? 'active' : '' ?>">
-                        <i class="nav-icon bi bi-briefcase"></i>
-                        <p>Clientes</p>
-                    </a>
-                </li>
-                <?php endif; ?>
+                <?php if ($podeVerClientes || $podeVerProdutos || $podeVerOrcamentos): ?>
+<li class="nav-item <?= $comercialAtivo ? 'menu-open' : '' ?>">
+    <a href="#" class="nav-link <?= $comercialAtivo ? 'active' : '' ?>">
+        <i class="nav-icon bi bi-shop"></i>
+        <p>
+            Comercial
+            <i class="nav-arrow bi bi-chevron-right"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <?php if ($podeVerClientes): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($comercialClientesUrl) ?>"
+               class="nav-link <?= str_starts_with($currentUri, 'admin/clientes') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-briefcase"></i>
+                <p>Clientes</p>
+            </a>
+        </li>
+        <?php endif; ?>
+
+        <?php if ($podeVerProdutos): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($comercialProdutosUrl) ?>"
+               class="nav-link <?= str_starts_with($currentUri, 'admin/comercial/produtos') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-box-seam"></i>
+                <p>Produtos e Serviços</p>
+            </a>
+        </li>
+        <?php endif; ?>
+
+        <?php if ($podeVerOrcamentos): ?>
+        <li class="nav-item">
+            <a href="<?= site_url($comercialOrcamentosUrl) ?>"
+               class="nav-link <?= str_starts_with($currentUri, 'admin/comercial/orcamentos') ? 'active' : '' ?>">
+                <i class="nav-icon bi bi-receipt"></i>
+                <p>Orçamentos</p>
+            </a>
+        </li>
+        <?php endif; ?>
+    </ul>
+</li>
+<?php endif; ?>
 
                 <!-- Menu de Manutenção -->
                  <?php if ($podeVerChamados || $podeVerMaquinas || $podeVerPecas || $podeVerEstoque): ?>
