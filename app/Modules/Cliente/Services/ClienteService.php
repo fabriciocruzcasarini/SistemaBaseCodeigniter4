@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Cliente\Services;
 
-use Modules\Entities\Cliente;
+use Modules\Cliente\Entities\Cliente;
 use Modules\Cliente\Models\ClienteModel;
 use Modules\Empresa\Models\EmpresaModel;
 use App\Services\Company\TenantService;
