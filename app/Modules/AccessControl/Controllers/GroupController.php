@@ -27,7 +27,7 @@ class GroupController extends BaseController
 
     public function index(): string
     {
-        return view('Modules\AccessControl\groups\index', [
+        return view('Modules\AccessControl\Views\groups\index', [
             'title'  => 'Grupos',
             'groups' => $this->groupService->all(),
         ]);
@@ -35,7 +35,7 @@ class GroupController extends BaseController
 
     public function new(): string
     {
-        return view('Modules\AccessControl\groups\create', [
+        return view('Modules\AccessControl\Views\groups\create', [
             'title'              => 'Novo Grupo',
             'groupedPermissions' => $this->groupService->getPermissionsGrouped(),
         ]);
@@ -92,7 +92,7 @@ class GroupController extends BaseController
                 ->with('error', 'Grupo não encontrado.');
         }
 
-        return view('Modules\AccessControl\groups\edit', [
+        return view('Modules\AccessControl\Views\groups\edit', [
             'title'              => 'Editar Grupo',
             'group'              => $group,
             'groupedPermissions' => $this->groupService->getPermissionsGrouped(),

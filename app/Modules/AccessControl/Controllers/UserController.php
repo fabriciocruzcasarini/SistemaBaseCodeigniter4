@@ -40,7 +40,7 @@ class UserController extends BaseController
         $search = (string) ($this->request->getGet('q') ?? '');
         $result = $this->userService->paginate($search);
 
-        return view('Modules\AccessControl\users\index', [
+        return view('Modules\AccessControl\Views\users\index', [
             'title'         => 'Usuários',
             'users'         => $result['users'],
             'pager'         => $result['pager'],
@@ -53,7 +53,7 @@ class UserController extends BaseController
     {
         $isGlobalAdmin = $this->tenantService->isGlobalAdmin();
 
-        return view('Modules\AccessControl\users\create', [
+        return view('Modules\AccessControl\Views\users\create', [
             'title'              => 'Novo Usuário',
             'groups'             => $this->availableGroups($isGlobalAdmin),
             'groupedPermissions' => $this->groupService->getPermissionsGrouped(),
@@ -127,7 +127,7 @@ class UserController extends BaseController
 
         $isGlobalAdmin = $this->tenantService->isGlobalAdmin();
 
-        return view('Modules\AccessControl\users\edit', [
+        return view('Modules\AccessControl\Views\users\edit', [
             'title'              => 'Editar Usuário',
             'user'               => $user,
             'groups'             => $this->availableGroups($isGlobalAdmin),

@@ -27,7 +27,7 @@ class PermissionController extends BaseController
 
     public function index(): string
     {
-        return view('Modules\AccessControl\permissions\index', [
+        return view('Modules\AccessControl\Views\permissions\index', [
             'title'       => 'Permissões',
             'pageTitle'   => 'Permissões',
             'permissions' => $this->permissionService->all(),
@@ -36,7 +36,7 @@ class PermissionController extends BaseController
 
     public function new(): string
     {
-        return view('Modules\AccessControl\permissions\create', [
+        return view('Modules\AccessControl\Views\permissions\create', [
             'title'     => 'Nova Permissão',
             'pageTitle' => 'Nova Permissão',
         ]);
@@ -84,7 +84,7 @@ class PermissionController extends BaseController
                 ->with('error', 'Permissão não encontrada.');
         }
 
-        return view('Modules\AccessControl\permissions\edit', [
+        return view('Modules\AccessControl\Views\permissions\edit', [
             'title'      => 'Editar Permissão',
             'pageTitle'  => 'Editar Permissão',
             'permission' => $permission,
