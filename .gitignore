@@ -1,6 +1,3 @@
-#-------------------
-# Ignorar arquivos de configuração do Git
-.git/
 
 #-------------------------
 # Operating Specific Junk Files
